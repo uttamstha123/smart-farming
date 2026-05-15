@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Font-Awesome -->
+    <script src="https://kit.fontawesome.com/97132b68f0.js" crossorigin="anonymous"></script>
+
+    <!-- GSAP for Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <title>Smart Farming AI</title>
+    <style>
+        body {
+            background: linear-gradient(145deg, #f0f4ff, #e8f0ff);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-link:hover {
+            background-color: #f0f4ff;
+            border-radius: 5px;
+        }
+
+        .carousel-item img {
+            height: 80vh;
+            object-fit: cover;
+        }
+
+        .featurette-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        footer {
+            background-color: #0d1b2a;
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: #1d3557;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">Smart Farming AI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/predict">Predict</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="/static/images/smart_farming.png" class="d-block w-100" alt="Smart Farming">
+            </div>
+            <div class="carousel-item">
+                <img src="/static/images/3.jpg" class="d-block w-100" alt="Farming Insights">
+            </div>
+            <div class="carousel-item">
+                <img src="/static/images/5.jpg" class="d-block w-100" alt="Crop Predictor">
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row align-items-center mb-4">
+            <div class="col-md-6">
+                <h2 class="featurette-heading">AI-Driven Insights</h2>
+                <p class="lead">We leverage cutting-edge AI and ML technology to provide personalized insights for better crop yield.</p>
+            </div>
+            <div class="col-md-6">
+                <img src="/static/images/core.jpg" class="img-fluid rounded shadow-lg" alt="Insights">
+            </div>
+        </div>
+
+        <div class="row align-items-center">
+            <div class="col-md-6 order-md-2">
+                <h2 class="featurette-heading">Dynamic Parameters</h2>
+                <p class="lead">Analyze climate, soil composition, and rainfall to optimize your farming strategy.</p>
+            </div>
+            <div class="col-md-6 order-md-1">
+                <img src="/static/images/s3.jpg" class="img-fluid rounded shadow-lg" alt="Parameters">
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4">
+        <p>Copyright &copy; 2024 | Smart Farming AI<br>Babu Banarasi Das Engineering College (508)<br>Semester: 7th<br>Developed by Shivam Rai, Uttam Shrestha, and Tushar Singh Chauhan</p>
+    </footer>
+
+    <script>
+        gsap.from(".navbar", { duration: 1, y: -100, opacity: 0, ease: "bounce" });
+        gsap.from(".featurette-heading", { duration: 1, x: -200, opacity: 0, stagger: 0.3 });
+        gsap.from("img", { duration: 1.5, scale: 0.8, opacity: 0, stagger: 0.2 });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

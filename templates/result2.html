@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <title>Smart Farming - Crop Prediction Result</title>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #4ade80, #3b82f6);
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="gradient-bg p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-white text-2xl font-bold">Smart Farming</a>
+            <button class="text-white lg:hidden" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="hidden lg:flex space-x-6 text-white">
+                <li><a href="/" class="hover:text-green-300">Home</a></li>
+                <li><a href="/predict" class="hover:text-green-300">Predict Crop</a></li>
+                <li><a href="/dashboard" class="hover:text-green-300">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Result Section -->
+    <div class="container mx-auto py-12 px-4">
+        <div class="text-center">
+            <h2 class="text-4xl font-bold text-gray-800 animate__animated animate__fadeInDown">Crop Prediction Result</h2>
+            <p class="mt-4 text-gray-600 animate__animated animate__fadeInUp">Here’s the best crop for your farm based on your inputs.</p>
+        </div>
+
+        <!-- Predicted Crop Card -->
+        <div class="max-w-3xl mx-auto mt-8 bg-white p-8 rounded-lg shadow-lg card animate__animated animate__fadeInUp">
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-green-600">Best Crop to Grow</h3>
+                <img src="{{ image_url }}" alt="{{ value }}" class="w-64 h-64 mx-auto mt-6 rounded-lg object-cover shadow-md">
+                <p class="mt-6 text-2xl font-semibold text-gray-800">{{ value }}</p>
+            </div>
+        </div>
+
+        <!-- Suggestions Card -->
+        <div class="max-w-3xl mx-auto mt-8 bg-white p-8 rounded-lg shadow-lg card animate__animated animate__fadeInUp">
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-green-600">Suggestions</h3>
+                <div class="mt-6 text-left text-gray-700 prose prose-lg max-w-none">
+                    {{ inf | safe }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Go Back Button -->
+        <div class="text-center mt-8">
+            <a href="/" class="inline-block bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition duration-300 transform hover:scale-105">
+                Go Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8 mt-12">
+        <div class="container mx-auto text-center">
+            <p class="text-lg">Copyright © 2024 | Smart Farming</p>
+            <p class="mt-2">Babu Banarasi Das Engineering College (508)</p>
+            <p class="mt-2">Semester: 7th</p>
+            <p class="mt-2">Developed by Shivam Rai, Uttam Shrestha, and Tushar Singh Chauhan</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle menu for mobile
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const menu = document.querySelector('nav ul');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+
+</html>

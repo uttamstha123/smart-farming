@@ -251,7 +251,6 @@ def predict():
             "fertilizer_advice": response,
             "image_url": image_url
         })
-
     return render_template('predict2.html')
 
 

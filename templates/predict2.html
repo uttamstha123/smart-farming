@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Smart Farming AI - Crop Prediction</title>
+
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animation library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(to right, rgba(16, 185, 129, 0.8), rgba(59, 130, 246, 0.8));
+        }
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .dark-mode {
+            background-color: #1f2937;
+            color: #f9fafb;
+        }
+
+        .dark-mode .card,
+        .dark-mode .bg-white {
+            background-color: #374151;
+            color: #f9fafb;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #f9fafb;
+        }
+
+        .dark-mode .text-gray-600,
+        .dark-mode .text-gray-700 {
+            color: #d1d5db;
+        }
+
+        .dark-mode .bg-gray-100 {
+            background-color: #1f2937;
+        }
+
+        .dark-mode .slider {
+            background: #4b5563;
+        }
+
+        .dark-mode input,
+        .dark-mode select {
+            background-color: #4b5563;
+            color: #f9fafb;
+            border-color: #6b7280;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <i class="fas fa-leaf text-green-500 text-2xl"></i>
+                    <span class="font-bold text-xl">Smart Farming AI</span>
+                </a>
+
+                <div class="hidden md:flex space-x-6">
+                    <a href="/" class="text-gray-700 hover:text-green-500 transition-colors">Home</a>
+                    <a href="/predict" class="text-gray-700 hover:text-green-500 transition-colors">Predict Crop</a>
+                    <a href="/dashboard" class="text-gray-700 hover:text-green-500 transition-colors">Dashboard</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300 dark:hidden"></i>
+                        <i class="fas fa-sun text-yellow-400 hidden dark:block"></i>
+                    </button>
+
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-gray-200 transition-colors">
+                        <i class="fas fa-bars text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="/" class="block py-2 text-gray-700 hover:text-green-500 transition-colors">Home</a>
+                <a href="/predict" class="block py-2 text-gray-700 hover:text-green-500 transition-colors">Predict Crop</a>
+                <a href="/dashboard" class="block py-2 text-gray-700 hover:text-green-500 transition-colors">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="animate__animated animate__fadeInDown mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">AI Crop Prediction</h1>
+            <p class="text-gray-600 max-w-3xl mx-auto">
+                Our advanced machine learning algorithms analyze soil conditions, climate data, and geographical factors
+                to recommend the optimal crops for your specific farming conditions.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Prediction Form -->
+            <div class="lg:col-span-2 animate__animated animate__fadeInLeft">
+                <div class="card bg-white p-6 rounded-lg shadow-lg">
+                    <h2 class="text-xl font-bold mb-4">Enter Your Farming Parameters</h2>
+                    <p class="text-gray-600 mb-6">
+                        Provide details about your soil composition and environmental conditions
+                    </p>
+
+                    <form action="/predict" method="POST" class="space-y-6" id="predict-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <!-- Nitrogen -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="nitrogen" class="flex items-center text-gray-700 font-medium">
+                                            <i class="fas fa-leaf text-green-500 mr-2"></i>
+                                            Nitrogen (N)
+                                        </label>
+                                        <span class="text-sm text-gray-600" id="nitrogen-value">50 kg/ha</span>
+                                    </div>
+                                    <input type="range" id="nitrogen" name="nitrogen" min="0" max="140" value="50" class="slider" oninput="updateSliderValue('nitrogen')">
+                                </div>
+
+                                <!-- Phosphorus -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="phosphorus" class="flex items-center text-gray-700 font-medium">
+                                            <i class="fas fa-leaf text-green-500 mr-2"></i>
+                                            Phosphorus (P)
+                                        </label>
+                                        <span class="text-sm text-gray-600" id="phosphorus-value">50 kg/ha</span>
+                                    </div>
+                                    <input type="range" id="phosphorus" name="phosphorus" min="0" max="140" value="50" class="slider" oninput="updateSliderValue('phosphorus')">
+                                </div>
+
+                                <!-- Potassium -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="potassium" class="flex items-center text-gray-700 font-medium">
+                                            <i class="fas fa-leaf text-green-500 mr-2"></i>
+                                            Potassium (K)
+                                        </label>
+                                        <span class="text-sm text-gray-600" id="potassium-value">50 kg/ha</span>
+                                    </div>
+                                    <input type="range" id="potassium" name="potassium" min="0" max="140" value="50" class="slider" oninput="updateSliderValue('potassium')">
+                                </div>
+
+                                <!-- pH -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="ph" class="flex items-center text-gray-700 font-medium">
+                                            <i class="fas fa-tint text-blue-500 mr-2"></i>
+                                            Soil pH
+                                        </label>
+                                        <span class="text-sm text-gray-600" id="ph-value">7.0</span>
+                                    </div>
+                                    <input type="range" id="ph" name="ph" min="0" max="14" step="0.1" value="7.0" class="slider" oninput="updateSliderValue('ph')">
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- Temperature -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="temperature" class="flex items-center text-gray-700 font-medium">
+                                            <i class="fas fa-thermometer-half text-red-500 mr-2"></i>
+                                            Temperature
+                                        </label>
+                                        <span class="text-sm text-gray-600" id="temperature-value">25°C</span>
+                                    </div>
+                                    <input type="range" id="temperature" name="temperature" min="0" max="50" step="0.1" value="25" class="slider" oninput="updateSliderValue('temperature')">
+                                </div>
+
+                                <!-- Humidity -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="humidity" class="flex items-center text-gray-700 font-medium">
+                                            <i class="fas fa-tint text-blue-500 mr-2"></i>
+                                            Humidity
+                                        </label>
+                                        <span class="text-sm text-gray-600" id="humidity-value">50%</span>
+                                    </div>
+                                    <input type="range" id="humidity" name="humidity" min="0" max="100" value="50" class="slider" oninput="updateSliderValue('humidity')">
+                                </div>
+
+                                <!-- Rainfall -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="rainfall" class="flex items-center text-gray-700 font-medium">
+                                            <i class="fas fa-cloud-rain text-blue-500 mr-2"></i>
+                                            Rainfall
+                                        </label>
+                                        <span class="text-sm text-gray-600" id="rainfall-value">100 mm</span>
+                                    </div>
+                                    <input type="range" id="rainfall" name="rainfall" min="0" max="300" value="100" class="slider" oninput="updateSliderValue('rainfall')">
+                                </div>
+
+                                <!-- State/Region -->
+                                <div>
+                                    <label for="state" class="flex items-center text-gray-700 font-medium mb-2">
+                                        <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                                        State/Region
+                                    </label>
+                                    <select id="state" name="state" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                        <option value="">Select state</option>
+                                        <option value="andhra_pradesh">Andhra Pradesh</option>
+                                        <option value="assam">Assam</option>
+                                        <option value="bihar">Bihar</option>
+                                        <option value="chhattisgarh">Chhattisgarh</option>
+                                        <option value="gujarat">Gujarat</option>
+                                        <option value="karnataka">Karnataka</option>
+                                        <option value="kerala">Kerala</option>
+                                        <option value="madhya_pradesh">Madhya Pradesh</option>
+                                        <option value="maharashtra">Maharashtra</option>
+                                        <option value="punjab">Punjab</option>
+                                        <option value="tamil_nadu">Tamil Nadu</option>
+                                        <option value="telangana">Telangana</option>
+                                        <option value="west_bengal">West Bengal</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="predict-button" class="w-full bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg transition-colors duration-300 flex items-center justify-center">
+                            <i class="fas fa-brain mr-2"></i>
+                            Generate AI Prediction
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Recommendation Card -->
+            <div class="animate__animated animate__fadeInRight">
+                <div class="card bg-white p-6 rounded-lg shadow-lg h-full">
+                    <h2 class="text-xl font-bold mb-4">AI Recommendation</h2>
+                    <p class="text-gray-600 mb-6">
+                        Our machine learning model will analyze your inputs and suggest the best crop
+                    </p>
+
+                    <div id="prediction-result" class="flex flex-col items-center justify-center h-[300px]">
+                        <div class="text-center text-gray-600">
+                            <i class="fas fa-brain text-6xl opacity-20 mb-4"></i>
+                            <p>Enter your farming parameters and click "Generate AI Prediction" to get a recommendation.</p>
+                        </div>
+                    </div>
+
+                    <div id="reset-button-container" class="text-center hidden">
+                        <button id="reset-button" class="border border-green-500 text-green-500 hover:bg-green-500 hover:text-white px-6 py-2 rounded-lg transition-colors duration-300">
+                            Reset Prediction
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-5 py-8" id="fertilizer-advice">
+
+        </div>
+
+        <!-- Back Button -->
+        <div class="flex justify-center mt-8">
+            <a href="/" class="flex items-center text-green-500 hover:text-green-600 group">
+                <i class="fas fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                Back to Home
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <a href="/" class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-leaf text-green-500 text-2xl"></i>
+                        <span class="font-bold text-xl">Smart Farming AI</span>
+                    </a>
+                    <p class="text-gray-400 max-w-md">
+                        Leveraging artificial intelligence and machine learning to revolutionize agriculture with data-driven insights and recommendations.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-medium text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="/" class="text-gray-400 hover:text-white transition-colors">
+                                Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/predict" class="text-gray-400 hover:text-white transition-colors">
+                                Predict Crop
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/dashboard" class="text-gray-400 hover:text-white transition-colors">
+                                Dashboard
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-medium text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                Documentation
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                API
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                Privacy Policy
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-400">
+                    © 2024 Smart Farming AI. All rights reserved.
+                </p>
+                <p class="text-sm text-gray-400 mt-4 md:mt-0">
+                    Developed by Shivam Rai, Uttam Shrestha, and Tushar Singh Chauhan | BBDEC (508)
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // Update slider values
+        function updateSliderValue(id) {
+            const slider = document.getElementById(id);
+            const valueDisplay = document.getElementById(`${id}-value`);
+
+            let unit = '';
+            switch(id) {
+                case 'nitrogen':
+                case 'phosphorus':
+                case 'potassium':
+                    unit = ' kg/ha';
+                    break;
+                case 'temperature':
+                    unit = '°C';
+                    break;
+                case 'humidity':
+                    unit = '%';
+                    break;
+                case 'rainfall':
+                    unit = ' mm';
+                    break;
+                default:
+                    unit = '';
+            }
+
+            valueDisplay.textContent = slider.value + unit;
+        }
+document.getElementById('predict-button').addEventListener('click', function(e) {
+    e.preventDefault();
+
+    // Show loading state
+    this.innerHTML = '<div class="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full mr-2"></div> Processing...';
+    this.disabled = true;
+
+    // Gather form data
+    const formData = new FormData(document.getElementById('predict-form'));
+
+    // Perform AJAX call to Flask server
+    fetch('/predict', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        const { crop, fertilizer_advice, image_url } = data;
+
+        // Update prediction result
+        document.getElementById('prediction-result').innerHTML = `
+            <div class="text-center animate__animated animate__fadeIn">
+<!--                <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-4 mx-auto">-->
+<!--                    <img src="${image_url}" alt="${crop}" class="w-20 h-20 rounded-full object-cover"/>-->
+<!--                </div>-->
+                <h3 class="text-2xl font-bold mb-2">${crop}</h3>
+                <p class="text-gray-600 mb-4">
+                    Based on your soil and climate conditions, our AI recommends growing <strong>${crop.toLowerCase()}</strong>.
+                </p>
+            </div>
+        `;
+
+       // Update fertilizer advice with a card-like UI
+        document.getElementById('fertilizer-advice').innerHTML = `
+            <div class="bg-white shadow-lg rounded-2xl p-6 animate__animated animate__fadeInUp">
+                <h2 class="text-2xl font-bold text-indigo-600 mb-4">✨ Fertilizer Advice</h2>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    ${fertilizer_advice}
+                </p>
+                <ul class="list-disc list-inside text-gray-600">
+                    <li>💧 Ensure proper watering after fertilizer application.</li>
+                    <li>☀️ Check soil moisture before adding fertilizers.</li>
+                    <li>⚙️ Follow recommended dosage to avoid over-fertilization.</li>
+                </ul>
+                <div class="mt-4">
+                    <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 focus:ring-4 focus:ring-green-300">Learn More</button>
+                </div>
+            </div>
+        `;
+
+        // Show reset button
+        document.getElementById('reset-button-container').classList.remove('hidden');
+
+        // Reset button state
+        document.getElementById('predict-button').innerHTML = '<i class="fas fa-brain mr-2"></i> Generate AI Prediction';
+        document.getElementById('predict-button').disabled = false;
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again.');
+        document.getElementById('predict-button').innerHTML = '<i class="fas fa-brain mr-2"></i> Generate AI Prediction';
+        document.getElementById('predict-button').disabled = false;
+    });
+});
+
+        // Reset prediction
+        document.getElementById('reset-button').addEventListener('click', function() {
+            document.getElementById('prediction-result').innerHTML = `
+                <div class="text-center text-gray-600">
+                    <i class="fas fa-brain text-6xl opacity-20 mb-4"></i>
+                    <p>Enter your farming parameters and click "Generate AI Prediction" to get a recommendation.</p>
+                </div>
+            `;
+
+            document.getElementById('reset-button-container').classList.add('hidden');
+        });
+    </script>
+</body>
+
+</html>
